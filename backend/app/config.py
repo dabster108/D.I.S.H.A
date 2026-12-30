@@ -32,6 +32,11 @@ class Settings(BaseSettings):
     # dedicated key is provisioned — just sharing that quota instead of its own.
     mistral_api_key3: str | None = None
     learning_mistral_model: str = "mistral-small-latest"
+    # Clerk Frontend API URL, e.g. https://your-app.clerk.accounts.dev. Session
+    # tokens are verified against its public keys; student endpoints 503 when unset.
+    clerk_issuer: str | None = None
+    # Only used to confirm a verified email when linking a pre-existing profile.
+    clerk_secret_key: str | None = None
     admin_api_key: str | None = None  # protects /api/admin/*; endpoints 503 when unset
     google_application_credentials: str | None = None
     google_tts_language_code: str = "en-US"

@@ -5,6 +5,19 @@ export function apiUrl(path) {
   return `${API_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/** @type {null | (() => Promise<string | null>)} */
+let getAuthToken = null;
+
+/** Registered by ClerkProfileBridge so every request carries the session token. */
+export function setAuthTokenProvider(provider) {
+  getAuthToken = provider;
+}
+
+async function authHeaders() {
+  const token = getAuthToken ? await getAuthToken() : null;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 function extractErrorMessage(body, fallback) {
   const detail = body?.detail;
   if (!detail) return fallback;
@@ -38,6 +51,7 @@ export async function apiFetch(path, options = {}) {
     ...rest,
     body: json !== undefined ? JSON.stringify(json) : body,
     headers: {
+      ...(await authHeaders()),
       ...(json !== undefined ? { "Content-Type": "application/json" } : {}),
       ...(isFormData ? {} : headers),
       ...(isFormData ? headers : {}),
@@ -82,10 +96,9 @@ export function uploadResume(file) {
   return apiFetch("/api/profile/upload-resume", { method: "POST", body: form });
 }
 
-/** @param {string} clerkUserId @param {string} [email] */
-export function getProfileByClerk(clerkUserId, email) {
-  const params = email ? `?email=${encodeURIComponent(email)}` : "";
-  return apiFetch(`/api/profile/by-clerk/${encodeURIComponent(clerkUserId)}${params}`);
+/** @param {string} clerkUserId */
+export function getProfileByClerk(clerkUserId) {
+  return apiFetch(`/api/profile/by-clerk/${encodeURIComponent(clerkUserId)}`);
 }
 
 /** @param {object} payload */
@@ -263,7 +276,11 @@ export const updateCurriculumProgress = (profileId, sectionId, moduleId, complet
 export async function synthesizeSpeech(text) {
   const form = new FormData();
   form.append("text", text);
-  const response = await fetch(apiUrl("/api/voice/tts"), { method: "POST", body: form });
+  const response = await fetch(apiUrl("/api/voice/tts"), {
+    method: "POST",
+    body: form,
+    headers: await authHeaders(),
+  });
   if (!response.ok) {
     const data = await response.json().catch(() => null);
     throw new ApiError(extractErrorMessage(data, "Voice synthesis failed"), response.status, data);

@@ -99,7 +99,7 @@ export function ProfileProvider({ children }) {
   }, []);
 
   const syncFromClerk = useCallback(
-    async (clerkUserId, email) => {
+    async (clerkUserId) => {
       const generation = ++loadGeneration.current;
       setLoading(true);
       setProfileReady(false);
@@ -126,7 +126,7 @@ export function ProfileProvider({ children }) {
       };
 
       try {
-        const profileData = await getProfileByClerk(clerkUserId, email);
+        const profileData = await getProfileByClerk(clerkUserId);
         if (generation !== loadGeneration.current) return;
 
         applyProfile(profileData);
@@ -135,39 +135,6 @@ export function ProfileProvider({ children }) {
         if (generation !== loadGeneration.current) return;
 
         if (err?.status === 404) {
-          // Fallback: profile may exist but Clerk link was missing (same browser session).
-          // Only reuse it when we can prove it's the same person by email — a stale
-          // localStorage id plus a missing email on either side must NOT count as a
-          // match, or a second person signing in on the same browser/device inherits
-          // the first person's profile (and their roadmap progress) by default.
-          const storedId =
-            typeof window !== "undefined" ? localStorage.getItem(STORAGE_KEY) : null;
-          if (storedId) {
-            try {
-              const byId = await getProfile(storedId);
-              const emailMatch =
-                Boolean(email) &&
-                Boolean(byId.email) &&
-                byId.email.toLowerCase() === email.toLowerCase();
-              if (emailMatch) {
-                applyProfile(byId);
-                // Retry clerk lookup — backend will link by email on success.
-                try {
-                  const linked = await getProfileByClerk(clerkUserId, email);
-                  if (generation === loadGeneration.current) {
-                    applyProfile(linked);
-                    await loadDashboard(linked.id);
-                  }
-                } catch {
-                  await loadDashboard(byId.id);
-                }
-                return;
-              }
-            } catch {
-              /* stored id invalid */
-            }
-          }
-
           setProfileState(null);
           setProfileId(null);
           setDashboard(null);

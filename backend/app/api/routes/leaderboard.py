@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.auth import require_user_or_admin
 from app.api.deps import get_db
 from app.db.models import InterviewSession, PracticeSession, Roadmap, SkillGapSnapshot, StudentProfile
 from app.services.roadmap import compute_roadmap_progress_pct
@@ -59,7 +60,7 @@ def _compute_composite(
     return round(min(base + activity_bonus, 10), 1)
 
 
-@router.get("", response_model=LeaderboardResponse)
+@router.get("", response_model=LeaderboardResponse, dependencies=[Depends(require_user_or_admin)])
 async def get_leaderboard(
     profile_id: uuid.UUID | None = None,
     limit: int = 50,

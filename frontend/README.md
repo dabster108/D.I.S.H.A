@@ -82,7 +82,8 @@ analysis/roadmap — `isNotFound()` in `lib/api.js` distinguishes that from a re
 
 ## Profile / session model
 
-No login. `ProfileContext` (`context/ProfileContext.jsx`) holds:
+Clerk handles sign-in, and `ClerkProfileBridge` attaches the session token to every API
+request. `ProfileContext` (`context/ProfileContext.jsx`) holds:
 
 - `profileId` — set synchronously from `localStorage` on mount (no network wait)
 - `profile` — the full profile object, fetched async

@@ -110,11 +110,21 @@ uv run python -m scraper.run --mode hybrid --max-per-source 50 --log-db
 uv run python -m scraper.run --source kamkhoj --max-per-source 10   # single source
 ```
 
+## Student authentication
+
+Student endpoints need a Clerk session token (`Authorization: Bearer <token>`), verified in
+`app/api/auth.py` against the public keys at `CLERK_ISSUER`. The frontend attaches it
+automatically. A profile is only readable by the account that owns it; any other id returns 404.
+Public endpoints: `/health`, `/health/db`, `/api/skills`, `/api/skills/by-role`, `/api/jobs/status`.
+
+Set `CLERK_ISSUER` in `.env`, or student endpoints return 503. Set `CLERK_SECRET_KEY` too if you
+have profiles created before Clerk sign-in, so they can be linked by verified email.
+
 ## Canonical skills catalog
 
 `app/data/skills_catalog.json` is the single source of truth for "what skills exist" and
 "what does this role need" — covers every role in `frontend/lib/careerRoles.js` (~40 roles,
-300+ skills), each with a `category` and a skill list, plus a small `global_skills` list
+450+ skills), each with a `category` and a skill list, plus a small `global_skills` list
 (communication, teamwork, etc.) appended to every role.
 
 `app/services/skills_catalog.py` exposes:

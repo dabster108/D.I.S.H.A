@@ -18,8 +18,9 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.auth import get_current_user_id, get_owned_profile
 from app.api.deps import get_db
-from app.db.models import Roadmap, SkillGapSnapshot, StudentProfile
+from app.db.models import Roadmap, SkillGapSnapshot
 from app.services.learning_resources import attach_resources_to_path, attach_resources_to_weeks
 from app.services.roadmap_personalization import annotate_node_statuses, build_user_roadmap_dict
 from app.services.skill_gap import get_or_create_current_snapshot
@@ -80,10 +81,10 @@ def _roadmap_out(roadmap: Roadmap) -> RoadmapOut:
 
 
 @router.post("/roadmap", response_model=RoadmapOut, status_code=201)
-async def create_roadmap(payload: RoadmapRequest, db: AsyncSession = Depends(get_db)) -> Roadmap:
-    profile = await db.get(StudentProfile, payload.profile_id)
-    if profile is None:
-        raise HTTPException(status_code=404, detail="Profile not found")
+async def create_roadmap(
+    payload: RoadmapRequest, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> Roadmap:
+    profile = await get_owned_profile(db, payload.profile_id, user_id)
 
     existing = await db.execute(
         select(Roadmap)
@@ -140,7 +141,10 @@ async def create_roadmap(payload: RoadmapRequest, db: AsyncSession = Depends(get
 
 
 @router.get("/roadmap/{profile_id}", response_model=RoadmapOut)
-async def latest_roadmap(profile_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> Roadmap:
+async def latest_roadmap(
+    profile_id: uuid.UUID, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> Roadmap:
+    profile = await get_owned_profile(db, profile_id, user_id)
     # FOR UPDATE: the backfill below can be slow (MCP round trips per skill)
     # and reads-then-writes the whole weeks/path column. Without a row lock,
     # two concurrent GETs for the same roadmap (a real scenario — the
@@ -162,8 +166,7 @@ async def latest_roadmap(profile_id: uuid.UUID, db: AsyncSession = Depends(get_d
 
     # Backfill real learning links onto roadmaps generated before resources
     # existed, so the UI always has clickable cards. Persist once.
-    profile = await db.get(StudentProfile, profile_id)
-    budget = profile.budget if profile else "free"
+    budget = profile.budget
     # Deep copies, not shallow — attach_resources_to_weeks/_to_path mutate
     # nested task/node dicts in place. A shallow copy shares those nested
     # dicts with the ORM's tracked "before" value, so the mutation silently
@@ -186,8 +189,12 @@ async def latest_roadmap(profile_id: uuid.UUID, db: AsyncSession = Depends(get_d
 
 @router.patch("/roadmap/{profile_id}/progress", response_model=RoadmapOut)
 async def update_roadmap_progress(
-    profile_id: uuid.UUID, payload: RoadmapProgressRequest, db: AsyncSession = Depends(get_db)
+    profile_id: uuid.UUID,
+    payload: RoadmapProgressRequest,
+    db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
 ) -> Roadmap:
+    await get_owned_profile(db, profile_id, user_id)
     result = await db.execute(
         select(Roadmap)
         .where(Roadmap.profile_id == profile_id, Roadmap.status == "active")

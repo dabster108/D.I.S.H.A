@@ -43,7 +43,7 @@ def main() -> int:
     check("GET", "/api/skills", expect=200)
     check("GET", "/api/skills/by-role", params={"role": "Software Engineer"}, expect=200)
     check("GET", "/api/jobs/status", expect=200)
-    check("GET", "/api/leaderboard", expect=200)
+    check("GET", "/api/leaderboard", expect=401)
 
     admin_headers = {"X-Admin-Key": admin_key} if admin_key else {}
     check(
@@ -62,15 +62,16 @@ def main() -> int:
     if users:
         profile_id = str(users[0]["id"])
         student_id = users[0].get("student_id") or profile_id
-        check("GET", f"/api/profile/{student_id}", expect=200)
-        check("GET", f"/api/dashboard/{profile_id}", expect=200)
-        check("GET", f"/api/gap/{profile_id}", expect=200)
-        check("GET", f"/api/gap/{profile_id}/history", expect=200)
-        check("GET", f"/api/jobs/match/{profile_id}", expect=200)
-        check("GET", f"/api/roadmap/{profile_id}", expect=200)
-        check("GET", f"/api/learning/{profile_id}", expect=200)
-        check("GET", f"/api/interview/{profile_id}/history", expect=200)
-        check("GET", f"/api/practice/history/{profile_id}", expect=200)
+        # Student data must stay private to signed-in owners.
+        check("GET", f"/api/profile/{student_id}", expect=401)
+        check("GET", f"/api/dashboard/{profile_id}", expect=401)
+        check("GET", f"/api/gap/{profile_id}", expect=401)
+        check("GET", f"/api/gap/{profile_id}/history", expect=401)
+        check("GET", f"/api/jobs/match/{profile_id}", expect=401)
+        check("GET", f"/api/roadmap/{profile_id}", expect=401)
+        check("GET", f"/api/learning/{profile_id}", expect=401)
+        check("GET", f"/api/interview/{profile_id}/history", expect=401)
+        check("GET", f"/api/practice/history/{profile_id}", expect=401)
         check("GET", f"/api/admin/users/{profile_id}", headers=admin_headers, expect=200)
         check("GET", "/api/admin/gaps", headers=admin_headers, expect=200)
         check("GET", "/api/admin/roadmaps", headers=admin_headers, expect=200)
@@ -84,7 +85,7 @@ def main() -> int:
             "/api/gap/missing-id",
             "/api/roadmap/missing-id",
         ):
-            check("GET", path, expect=404)
+            check("GET", path, expect=401)
 
     for origin in ("http://localhost:3000", "http://192.168.56.1:3000"):
         response = client.options(

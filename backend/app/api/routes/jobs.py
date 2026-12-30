@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.auth import get_current_user_id, get_owned_profile
 from app.api.deps import get_db
 from app.config import get_settings
 from app.services import synthetic_recommender
@@ -81,8 +82,11 @@ async def job_corpus_status() -> JobCorpusStatus:
 
 
 @router.post("/match", response_model=JobMatchResponse)
-async def match_jobs(payload: JobMatchRequest, db: AsyncSession = Depends(get_db)) -> JobMatchResponse:
-    ctx = await load_gap_context(db, payload.profile_id)
+async def match_jobs(
+    payload: JobMatchRequest, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> JobMatchResponse:
+    profile = await get_owned_profile(db, payload.profile_id, user_id)
+    ctx = await load_gap_context(db, profile.id, profile=profile)
     if ctx is None:
         raise HTTPException(status_code=404, detail="Profile not found")
 
@@ -100,8 +104,10 @@ async def get_job_matches(
     profile_id: uuid.UUID,
     n: int | None = None,
     db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
 ) -> JobMatchResponse:
-    ctx = await load_gap_context(db, profile_id)
+    profile = await get_owned_profile(db, profile_id, user_id)
+    ctx = await load_gap_context(db, profile.id, profile=profile)
     if ctx is None:
         raise HTTPException(status_code=404, detail="Profile not found")
 
@@ -152,7 +158,11 @@ class SyntheticEvalResponse(BaseModel):
     note: str
 
 
-@router.post("/synthetic-recommend", response_model=SyntheticRecommendResponse)
+@router.post(
+    "/synthetic-recommend",
+    response_model=SyntheticRecommendResponse,
+    dependencies=[Depends(get_current_user_id)],
+)
 async def synthetic_recommend(payload: SyntheticRecommendRequest) -> dict:
     try:
         return synthetic_recommender.recommend(payload.skills, top_k=payload.top_k)
@@ -160,7 +170,11 @@ async def synthetic_recommend(payload: SyntheticRecommendRequest) -> dict:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
-@router.post("/synthetic-eval", response_model=SyntheticEvalResponse)
+@router.post(
+    "/synthetic-eval",
+    response_model=SyntheticEvalResponse,
+    dependencies=[Depends(get_current_user_id)],
+)
 async def synthetic_eval(payload: SyntheticEvalRequest) -> dict:
     try:
         return synthetic_recommender.evaluate(sample_n=payload.sample_n)
