@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "roadmap_version": "data-scientist-v1",
+  "role": "Data Scientist",
+  "role_key": "data-scientist",
+  "role_aliases": [
+    "Data Scientist"
+  ],
+  "summary": "Full Data Scientist path from zero to job-ready.",
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "milestones": [
+        "Complete foundations skills"
+      ],
+      "nodes": [
+        {
+          "id": "excel",
+          "skill": "Excel",
+          "title": "Excel",
+          "description": "Learn Excel for Data Scientist.",
+          "order": 1,
+          "dependencies": [],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Excel in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "sql",
+          "skill": "SQL",
+          "title": "SQL",
+          "description": "Learn SQL for Data Scientist.",
+          "order": 2,
+          "dependencies": [
+            "excel"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply SQL in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "statistics-basics",
+          "skill": "Statistics Basics",
+          "title": "Statistics Basics",
+          "description": "Learn Statistics Basics for Data Scientist.",
+          "order": 3,
+          "dependencies": [
+            "sql"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Statistics Basics in a small project"
+          ],
+          "difficulty": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "core-data",
+      "title": "Core Data",
+      "milestones": [
+        "Complete core data skills"
+      ],
+      "nodes": [
+        {
+          "id": "python",
+          "skill": "Python",
+          "title": "Python",
+          "description": "Learn Python for Data Scientist.",
+          "order": 4,
+          "dependencies": [
+            "statistics-basics"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Python in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "pandas",
+          "skill": "Pandas",
+          "title": "Pandas",
+          "description": "Learn Pandas for Data Scientist.",
+          "order": 5,
+          "dependencies": [
+            "python"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Pandas in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "data-visualization",
+          "skill": "Data Visualization",
+          "title": "Data Visualization",
+          "description": "Learn Data Visualization for Data Scientist.",
+          "order": 6,
+          "dependencies": [
+            "pandas"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Data Visualization in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "advanced-data",
+      "title": "Advanced Data",
+      "milestones": [
+        "Complete advanced data skills"
+      ],
+      "nodes": [
+        {
+          "id": "etl-pipelines",
+          "skill": "ETL Pipelines",
+          "title": "ETL Pipelines",
+          "description": "Learn ETL Pipelines for Data Scientist.",
+          "order": 7,
+          "dependencies": [
+            "data-visualization"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply ETL Pipelines in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "data-warehousing",
+          "skill": "Data Warehousing",
+          "title": "Data Warehousing",
+          "description": "Learn Data Warehousing for Data Scientist.",
+          "order": 8,
+          "dependencies": [
+            "etl-pipelines"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Data Warehousing in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "a-b-testing",
+          "skill": "A/B Testing",
+          "title": "A/B Testing",
+          "description": "Learn A/B Testing for Data Scientist.",
+          "order": 9,
+          "dependencies": [
+            "data-warehousing"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply A/B Testing in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "job-ready",
+      "title": "Job Ready",
+      "milestones": [
+        "Complete job ready skills"
+      ],
+      "nodes": [
+        {
+          "id": "dashboarding",
+          "skill": "Dashboarding",
+          "title": "Dashboarding",
+          "description": "Learn Dashboarding for Data Scientist.",
+          "order": 10,
+          "dependencies": [
+            "a-b-testing"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Dashboarding in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "storytelling-with-data",
+          "skill": "Storytelling with Data",
+          "title": "Storytelling with Data",
+          "description": "Learn Storytelling with Data for Data Scientist.",
+          "order": 11,
+          "dependencies": [
+            "dashboarding"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Storytelling with Data in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "stakeholder-communication",
+          "skill": "Stakeholder Communication",
+          "title": "Stakeholder Communication",
+          "description": "Learn Stakeholder Communication for Data Scientist.",
+          "order": 12,
+          "dependencies": [
+            "storytelling-with-data"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Stakeholder Communication in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    }
+  ]
+}

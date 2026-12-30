@@ -1,0 +1,827 @@
+{
+  "version": 1,
+  "roles": {
+    "Frontend Developer": {
+      "category": "tech",
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Vue",
+        "Angular",
+        "Tailwind CSS",
+        "Redux",
+        "Git",
+        "REST API",
+        "GraphQL",
+        "Responsive Design",
+        "Web Accessibility",
+        "Jest",
+        "Webpack",
+        "Figma"
+      ]
+    },
+    "Backend Developer": {
+      "category": "tech",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "Django",
+        "Flask",
+        "Node.js",
+        "Express.js",
+        "Java",
+        "Spring Boot",
+        "PHP",
+        "Laravel",
+        "Go",
+        "C#",
+        ".NET",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Redis",
+        "REST API",
+        "GraphQL",
+        "Docker",
+        "Git",
+        "Microservices",
+        "System Design"
+      ]
+    },
+    "Full Stack Developer": {
+      "category": "tech",
+      "skills": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Vue",
+        "Node.js",
+        "Express.js",
+        "Python",
+        "Django",
+        "PHP",
+        "Laravel",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "REST API",
+        "GraphQL",
+        "Docker",
+        "Git",
+        "Tailwind CSS"
+      ]
+    },
+    "Mobile App Developer": {
+      "category": "tech",
+      "skills": [
+        "Flutter",
+        "Dart",
+        "React Native",
+        "Kotlin",
+        "Swift",
+        "Java",
+        "Android SDK",
+        "iOS Development",
+        "Jetpack Compose",
+        "SwiftUI",
+        "Firebase",
+        "SQLite",
+        "REST API",
+        "Git",
+        "Push Notifications",
+        "App Store Deployment"
+      ]
+    },
+    "DevOps Engineer": {
+      "category": "tech",
+      "skills": [
+        "Linux",
+        "Bash",
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "Jenkins",
+        "GitHub Actions",
+        "Terraform",
+        "Ansible",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Nginx",
+        "Prometheus",
+        "Grafana",
+        "Networking",
+        "Python",
+        "Git"
+      ]
+    },
+    "QA / Test Engineer": {
+      "category": "tech",
+      "skills": [
+        "Manual Testing",
+        "Automation Testing",
+        "Selenium",
+        "Cypress",
+        "Playwright",
+        "Postman",
+        "API Testing",
+        "Test Case Design",
+        "Bug Tracking",
+        "Regression Testing",
+        "Performance Testing",
+        "JMeter",
+        "Jira",
+        "SQL",
+        "Python",
+        "Java",
+        "Git"
+      ]
+    },
+    "UI/UX Designer": {
+      "category": "design",
+      "skills": [
+        "Figma",
+        "Adobe XD",
+        "Sketch",
+        "Wireframing",
+        "Prototyping",
+        "User Research",
+        "Usability Testing",
+        "Design Systems",
+        "Interaction Design",
+        "Information Architecture",
+        "Typography",
+        "Color Theory",
+        "Web Accessibility",
+        "Responsive Design",
+        "Adobe Photoshop",
+        "Adobe Illustrator"
+      ]
+    },
+    "Product Manager": {
+      "category": "product",
+      "skills": [
+        "Product Strategy",
+        "Product Roadmapping",
+        "User Stories",
+        "Agile",
+        "Scrum",
+        "Jira",
+        "Market Research",
+        "Stakeholder Management",
+        "A/B Testing",
+        "Product Analytics",
+        "User Research",
+        "Wireframing",
+        "Prioritization",
+        "SQL",
+        "Go-to-Market Strategy"
+      ]
+    },
+    "AI / ML Engineer": {
+      "category": "tech",
+      "skills": [
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "TensorFlow",
+        "PyTorch",
+        "Scikit-learn",
+        "Pandas",
+        "NumPy",
+        "NLP",
+        "Computer Vision",
+        "LangChain",
+        "Large Language Models",
+        "RAG",
+        "MLOps",
+        "Feature Engineering",
+        "Model Deployment",
+        "Statistics",
+        "Linear Algebra",
+        "SQL",
+        "Docker",
+        "FastAPI",
+        "Git"
+      ]
+    },
+    "Data Analyst": {
+      "category": "data",
+      "skills": [
+        "SQL",
+        "Excel",
+        "Python",
+        "R",
+        "Pandas",
+        "Power BI",
+        "Tableau",
+        "Statistics",
+        "Data Visualization",
+        "Data Cleaning",
+        "Google Sheets",
+        "Google Analytics",
+        "A/B Testing",
+        "Dashboard Design",
+        "Reporting"
+      ]
+    },
+    "Data Scientist": {
+      "category": "data",
+      "skills": [
+        "Python",
+        "R",
+        "SQL",
+        "Statistics",
+        "Probability",
+        "Machine Learning",
+        "Deep Learning",
+        "Pandas",
+        "NumPy",
+        "Scikit-learn",
+        "TensorFlow",
+        "PyTorch",
+        "Data Visualization",
+        "Matplotlib",
+        "Feature Engineering",
+        "A/B Testing",
+        "Apache Spark",
+        "Jupyter",
+        "Git"
+      ]
+    },
+    "Business Intelligence Analyst": {
+      "category": "data",
+      "skills": [
+        "SQL",
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "DAX",
+        "Data Warehousing",
+        "ETL",
+        "Data Modeling",
+        "Dashboard Design",
+        "KPI Reporting",
+        "Python",
+        "Statistics",
+        "Business Analysis",
+        "Requirements Gathering"
+      ]
+    },
+    "Digital Marketing Specialist": {
+      "category": "marketing",
+      "skills": [
+        "SEO",
+        "SEM",
+        "Google Ads",
+        "Meta Ads",
+        "Google Analytics",
+        "Social Media Marketing",
+        "Content Marketing",
+        "Email Marketing",
+        "Copywriting",
+        "Marketing Automation",
+        "Campaign Management",
+        "Conversion Rate Optimization",
+        "Canva",
+        "Keyword Research"
+      ]
+    },
+    "Content Writer": {
+      "category": "marketing",
+      "skills": [
+        "Content Writing",
+        "Copywriting",
+        "SEO",
+        "Blog Writing",
+        "Technical Writing",
+        "Editing",
+        "Proofreading",
+        "Research",
+        "Content Strategy",
+        "Storytelling",
+        "WordPress",
+        "Keyword Research",
+        "Nepali Writing",
+        "Social Media Writing"
+      ]
+    },
+    "Social Media Manager": {
+      "category": "marketing",
+      "skills": [
+        "Social Media Marketing",
+        "Content Planning",
+        "Community Management",
+        "Canva",
+        "Copywriting",
+        "Meta Ads",
+        "Meta Business Suite",
+        "Social Media Analytics",
+        "Influencer Marketing",
+        "Video Editing",
+        "TikTok Marketing",
+        "Brand Voice",
+        "Campaign Management"
+      ]
+    },
+    "SEO Specialist": {
+      "category": "marketing",
+      "skills": [
+        "SEO",
+        "On-Page SEO",
+        "Off-Page SEO",
+        "Technical SEO",
+        "Keyword Research",
+        "Google Analytics",
+        "Google Search Console",
+        "Ahrefs",
+        "SEMrush",
+        "Link Building",
+        "Content Strategy",
+        "HTML",
+        "WordPress",
+        "Local SEO"
+      ]
+    },
+    "Brand Manager": {
+      "category": "marketing",
+      "skills": [
+        "Brand Strategy",
+        "Brand Positioning",
+        "Market Research",
+        "Campaign Management",
+        "Budget Management",
+        "Consumer Insights",
+        "Product Marketing",
+        "Public Relations",
+        "Event Management",
+        "Copywriting",
+        "Agency Management",
+        "Social Media Marketing"
+      ]
+    },
+    "Accountant": {
+      "category": "finance",
+      "skills": [
+        "Accounting",
+        "Bookkeeping",
+        "Tally",
+        "Excel",
+        "Financial Reporting",
+        "Taxation",
+        "VAT Filing",
+        "TDS",
+        "Bank Reconciliation",
+        "Payroll",
+        "Accounts Payable",
+        "Accounts Receivable",
+        "Auditing",
+        "NFRS",
+        "QuickBooks",
+        "Inventory Accounting"
+      ]
+    },
+    "Financial Analyst": {
+      "category": "finance",
+      "skills": [
+        "Financial Modeling",
+        "Financial Analysis",
+        "Excel",
+        "Valuation",
+        "Forecasting",
+        "Budgeting",
+        "Financial Reporting",
+        "Ratio Analysis",
+        "Investment Analysis",
+        "Risk Analysis",
+        "Power BI",
+        "SQL",
+        "Accounting",
+        "NEPSE Market Knowledge"
+      ]
+    },
+    "Banking Officer": {
+      "category": "finance",
+      "skills": [
+        "Banking Operations",
+        "Credit Analysis",
+        "Loan Processing",
+        "KYC Compliance",
+        "Anti-Money Laundering",
+        "Cash Handling",
+        "Trade Finance",
+        "Risk Management",
+        "Customer Service",
+        "Financial Analysis",
+        "Core Banking Systems",
+        "NRB Directives",
+        "Excel",
+        "Relationship Management"
+      ]
+    },
+    "Business Development Executive": {
+      "category": "sales",
+      "skills": [
+        "Business Development",
+        "Lead Generation",
+        "Sales Prospecting",
+        "Negotiation",
+        "Proposal Writing",
+        "Client Relationship Management",
+        "Market Research",
+        "CRM",
+        "Cold Calling",
+        "Presentation Skills",
+        "Sales Strategy",
+        "Partnership Development",
+        "Upwork Bidding"
+      ]
+    },
+    "Sales Executive": {
+      "category": "sales",
+      "skills": [
+        "Sales",
+        "Lead Generation",
+        "Negotiation",
+        "Cold Calling",
+        "CRM",
+        "Customer Relationship Management",
+        "Product Knowledge",
+        "Sales Prospecting",
+        "Closing Deals",
+        "Sales Reporting",
+        "Field Sales",
+        "Target Achievement",
+        "Customer Service"
+      ]
+    },
+    "Customer Success Manager": {
+      "category": "sales",
+      "skills": [
+        "Customer Success",
+        "Client Onboarding",
+        "Account Management",
+        "CRM",
+        "Customer Retention",
+        "Upselling",
+        "Customer Service",
+        "Product Knowledge",
+        "Churn Analysis",
+        "Relationship Management",
+        "Conflict Resolution",
+        "Data Analysis",
+        "HubSpot"
+      ]
+    },
+    "Call Center Agent": {
+      "category": "support",
+      "skills": [
+        "Customer Service",
+        "Active Listening",
+        "Call Handling",
+        "CRM",
+        "Complaint Resolution",
+        "Telephone Etiquette",
+        "Typing Speed",
+        "English Communication",
+        "Nepali Communication",
+        "Product Knowledge",
+        "Ticketing Systems",
+        "Telemarketing",
+        "Data Entry"
+      ]
+    },
+    "HR Officer": {
+      "category": "hr",
+      "skills": [
+        "Recruitment",
+        "Employee Relations",
+        "Onboarding",
+        "Payroll",
+        "HR Policies",
+        "Nepal Labour Act",
+        "Performance Management",
+        "Training and Development",
+        "HRIS",
+        "Attendance Management",
+        "Conflict Resolution",
+        "Employee Engagement",
+        "Compensation and Benefits",
+        "Excel"
+      ]
+    },
+    "Recruitment Specialist": {
+      "category": "hr",
+      "skills": [
+        "Recruitment",
+        "Talent Sourcing",
+        "Candidate Screening",
+        "Interviewing",
+        "Job Posting",
+        "Applicant Tracking Systems",
+        "LinkedIn Recruiting",
+        "Employer Branding",
+        "Negotiation",
+        "Onboarding",
+        "Talent Pipeline Management",
+        "Technical Recruiting"
+      ]
+    },
+    "Office Administrator": {
+      "category": "admin",
+      "skills": [
+        "Office Management",
+        "Microsoft Office",
+        "Excel",
+        "Data Entry",
+        "Scheduling",
+        "Record Keeping",
+        "Document Management",
+        "Procurement",
+        "Email Correspondence",
+        "Meeting Coordination",
+        "Front Desk Management",
+        "Inventory Management",
+        "Travel Arrangement"
+      ]
+    },
+    "Staff Nurse": {
+      "category": "healthcare",
+      "skills": [
+        "Patient Care",
+        "Vital Signs Monitoring",
+        "Medication Administration",
+        "IV Therapy",
+        "Wound Care",
+        "Infection Control",
+        "Basic Life Support",
+        "Emergency Care",
+        "Nursing Documentation",
+        "Patient Education",
+        "ICU Care",
+        "Clinical Assessment",
+        "Nepal Nursing Council License"
+      ]
+    },
+    "Medical Lab Technician": {
+      "category": "healthcare",
+      "skills": [
+        "Phlebotomy",
+        "Hematology",
+        "Clinical Biochemistry",
+        "Microbiology",
+        "Urinalysis",
+        "Blood Banking",
+        "Specimen Handling",
+        "Laboratory Safety",
+        "Quality Control",
+        "Microscopy",
+        "Lab Equipment Calibration",
+        "Histopathology",
+        "Laboratory Information Systems"
+      ]
+    },
+    "Pharmacist": {
+      "category": "healthcare",
+      "skills": [
+        "Dispensing Medication",
+        "Pharmacology",
+        "Patient Counseling",
+        "Drug Interactions",
+        "Prescription Review",
+        "Pharmacy Inventory Management",
+        "Pharmaceutical Compounding",
+        "Regulatory Compliance",
+        "Clinical Pharmacy",
+        "Pharmacovigilance",
+        "Nepal Pharmacy Council License",
+        "Quality Assurance"
+      ]
+    },
+    "Teacher": {
+      "category": "education",
+      "skills": [
+        "Lesson Planning",
+        "Classroom Management",
+        "Curriculum Development",
+        "Student Assessment",
+        "Subject Expertise",
+        "Educational Technology",
+        "Differentiated Instruction",
+        "Child Psychology",
+        "Parent Communication",
+        "Public Speaking",
+        "Google Classroom",
+        "Teaching License"
+      ]
+    },
+    "Lecturer": {
+      "category": "education",
+      "skills": [
+        "Lecturing",
+        "Academic Research",
+        "Curriculum Development",
+        "Student Assessment",
+        "Academic Writing",
+        "Research Methodology",
+        "Thesis Supervision",
+        "Subject Expertise",
+        "Public Speaking",
+        "Educational Technology",
+        "Student Mentoring",
+        "Publication"
+      ]
+    },
+    "Hotel Management Trainee": {
+      "category": "hospitality",
+      "skills": [
+        "Front Office Operations",
+        "Housekeeping",
+        "Food and Beverage Service",
+        "Guest Relations",
+        "Reservation Systems",
+        "Event Management",
+        "Hospitality Management",
+        "Hygiene Standards",
+        "Customer Service",
+        "Point of Sale Systems",
+        "English Communication",
+        "Complaint Resolution"
+      ]
+    },
+    "Chef / Cook": {
+      "category": "hospitality",
+      "skills": [
+        "Food Preparation",
+        "Menu Planning",
+        "Food Safety",
+        "Kitchen Management",
+        "Nepali Cuisine",
+        "Continental Cuisine",
+        "Indian Cuisine",
+        "Chinese Cuisine",
+        "Baking",
+        "Knife Skills",
+        "Food Costing",
+        "Kitchen Inventory Control",
+        "Food Presentation",
+        "Hygiene Standards"
+      ]
+    },
+    "Logistics Coordinator": {
+      "category": "operations",
+      "skills": [
+        "Logistics Management",
+        "Shipment Tracking",
+        "Warehouse Management",
+        "Inventory Management",
+        "Customs Clearance",
+        "Freight Forwarding",
+        "Vendor Management",
+        "Route Planning",
+        "Excel",
+        "Supply Chain Management",
+        "Import Export Documentation",
+        "Fleet Management"
+      ]
+    },
+    "Supply Chain Analyst": {
+      "category": "operations",
+      "skills": [
+        "Supply Chain Management",
+        "Demand Forecasting",
+        "Inventory Optimization",
+        "Data Analysis",
+        "Excel",
+        "SQL",
+        "Power BI",
+        "Procurement",
+        "ERP",
+        "SAP",
+        "Vendor Management",
+        "Logistics Management",
+        "Process Improvement",
+        "Statistics"
+      ]
+    },
+    "Graphic Designer": {
+      "category": "design",
+      "skills": [
+        "Adobe Photoshop",
+        "Adobe Illustrator",
+        "Adobe InDesign",
+        "CorelDRAW",
+        "Canva",
+        "Figma",
+        "Typography",
+        "Color Theory",
+        "Logo Design",
+        "Branding",
+        "Print Design",
+        "Layout Design",
+        "Social Media Design",
+        "Packaging Design",
+        "Photo Editing"
+      ]
+    },
+    "Video Editor": {
+      "category": "design",
+      "skills": [
+        "Adobe Premiere Pro",
+        "Adobe After Effects",
+        "DaVinci Resolve",
+        "Final Cut Pro",
+        "CapCut",
+        "Video Editing",
+        "Motion Graphics",
+        "Color Grading",
+        "Sound Editing",
+        "Storyboarding",
+        "Storytelling",
+        "Adobe Photoshop",
+        "Subtitling",
+        "YouTube Content Production"
+      ]
+    },
+    "Civil Engineer": {
+      "category": "engineering",
+      "skills": [
+        "AutoCAD",
+        "Structural Analysis",
+        "Structural Design",
+        "ETABS",
+        "SAP2000",
+        "STAAD Pro",
+        "Site Supervision",
+        "Quantity Surveying",
+        "Cost Estimation",
+        "Surveying",
+        "Construction Management",
+        "Nepal Building Code",
+        "Concrete Technology",
+        "Project Planning",
+        "MS Project",
+        "Geotechnical Engineering"
+      ]
+    },
+    "Architect": {
+      "category": "engineering",
+      "skills": [
+        "AutoCAD",
+        "Revit",
+        "SketchUp",
+        "Architectural Design",
+        "3D Modeling",
+        "Lumion",
+        "V-Ray",
+        "Adobe Photoshop",
+        "Building Codes",
+        "Nepal Building Code",
+        "Construction Documentation",
+        "Site Analysis",
+        "Interior Design",
+        "Landscape Design",
+        "Sustainable Design"
+      ]
+    },
+    "Legal Associate": {
+      "category": "legal",
+      "skills": [
+        "Legal Research",
+        "Legal Drafting",
+        "Contract Drafting",
+        "Contract Review",
+        "Corporate Law",
+        "Litigation",
+        "Nepal Civil Code",
+        "Labor Law",
+        "Company Registration",
+        "Due Diligence",
+        "Legal Compliance",
+        "Client Counseling",
+        "Intellectual Property",
+        "Case Management",
+        "Nepal Bar License"
+      ]
+    }
+  },
+  "global_skills": [
+    "Communication",
+    "Teamwork",
+    "Problem Solving",
+    "Time Management",
+    "Critical Thinking",
+    "Leadership",
+    "Adaptability",
+    "Attention to Detail"
+  ]
+}

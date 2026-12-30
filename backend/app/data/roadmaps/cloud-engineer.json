@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "roadmap_version": "cloud-engineer-v1",
+  "role": "Cloud Engineer",
+  "role_key": "cloud-engineer",
+  "role_aliases": [
+    "Cloud Engineer"
+  ],
+  "summary": "Full Cloud Engineer path from zero to job-ready.",
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "milestones": [
+        "Complete foundations skills"
+      ],
+      "nodes": [
+        {
+          "id": "linux-basics",
+          "skill": "Linux Basics",
+          "title": "Linux Basics",
+          "description": "Learn Linux Basics for Cloud Engineer.",
+          "order": 1,
+          "dependencies": [],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Linux Basics in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "git",
+          "skill": "Git",
+          "title": "Git",
+          "description": "Learn Git for Cloud Engineer.",
+          "order": 2,
+          "dependencies": [
+            "linux-basics"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Git in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "networking-basics",
+          "skill": "Networking Basics",
+          "title": "Networking Basics",
+          "description": "Learn Networking Basics for Cloud Engineer.",
+          "order": 3,
+          "dependencies": [
+            "git"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Networking Basics in a small project"
+          ],
+          "difficulty": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "core-devops",
+      "title": "Core DevOps",
+      "milestones": [
+        "Complete core devops skills"
+      ],
+      "nodes": [
+        {
+          "id": "docker",
+          "skill": "Docker",
+          "title": "Docker",
+          "description": "Learn Docker for Cloud Engineer.",
+          "order": 4,
+          "dependencies": [
+            "networking-basics"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Docker in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "ci-cd",
+          "skill": "CI/CD",
+          "title": "CI/CD",
+          "description": "Learn CI/CD for Cloud Engineer.",
+          "order": 5,
+          "dependencies": [
+            "docker"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply CI/CD in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "aws",
+          "skill": "AWS",
+          "title": "AWS",
+          "description": "Learn AWS for Cloud Engineer.",
+          "order": 6,
+          "dependencies": [
+            "ci-cd"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply AWS in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "advanced-devops",
+      "title": "Advanced DevOps",
+      "milestones": [
+        "Complete advanced devops skills"
+      ],
+      "nodes": [
+        {
+          "id": "kubernetes",
+          "skill": "Kubernetes",
+          "title": "Kubernetes",
+          "description": "Learn Kubernetes for Cloud Engineer.",
+          "order": 7,
+          "dependencies": [
+            "aws"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Kubernetes in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "infrastructure-as-code",
+          "skill": "Infrastructure as Code",
+          "title": "Infrastructure as Code",
+          "description": "Learn Infrastructure as Code for Cloud Engineer.",
+          "order": 8,
+          "dependencies": [
+            "kubernetes"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Infrastructure as Code in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "monitoring",
+          "skill": "Monitoring",
+          "title": "Monitoring",
+          "description": "Learn Monitoring for Cloud Engineer.",
+          "order": 9,
+          "dependencies": [
+            "infrastructure-as-code"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Monitoring in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "job-ready",
+      "title": "Job Ready",
+      "milestones": [
+        "Complete job ready skills"
+      ],
+      "nodes": [
+        {
+          "id": "security-basics",
+          "skill": "Security Basics",
+          "title": "Security Basics",
+          "description": "Learn Security Basics for Cloud Engineer.",
+          "order": 10,
+          "dependencies": [
+            "monitoring"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Security Basics in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "incident-response",
+          "skill": "Incident Response",
+          "title": "Incident Response",
+          "description": "Learn Incident Response for Cloud Engineer.",
+          "order": 11,
+          "dependencies": [
+            "security-basics"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Incident Response in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "cost-optimization",
+          "skill": "Cost Optimization",
+          "title": "Cost Optimization",
+          "description": "Learn Cost Optimization for Cloud Engineer.",
+          "order": 12,
+          "dependencies": [
+            "incident-response"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Cost Optimization in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    }
+  ]
+}

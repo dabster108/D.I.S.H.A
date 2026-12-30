@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "roadmap_version": "backend-developer-v1",
+  "role": "Backend Developer",
+  "role_key": "backend-developer",
+  "role_aliases": [
+    "Backend Developer"
+  ],
+  "summary": "Full Backend Developer path from zero to job-ready.",
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "milestones": [
+        "Complete foundations skills"
+      ],
+      "nodes": [
+        {
+          "id": "programming-fundamentals",
+          "skill": "Programming Fundamentals",
+          "title": "Programming Fundamentals",
+          "description": "Learn Programming Fundamentals for Backend Developer.",
+          "order": 1,
+          "dependencies": [],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Programming Fundamentals in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "git",
+          "skill": "Git",
+          "title": "Git",
+          "description": "Learn Git for Backend Developer.",
+          "order": 2,
+          "dependencies": [
+            "programming-fundamentals"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Git in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "sql",
+          "skill": "SQL",
+          "title": "SQL",
+          "description": "Learn SQL for Backend Developer.",
+          "order": 3,
+          "dependencies": [
+            "git"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply SQL in a small project"
+          ],
+          "difficulty": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "core-backend",
+      "title": "Core Backend",
+      "milestones": [
+        "Complete core backend skills"
+      ],
+      "nodes": [
+        {
+          "id": "python",
+          "skill": "Python",
+          "title": "Python",
+          "description": "Learn Python for Backend Developer.",
+          "order": 4,
+          "dependencies": [
+            "sql"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Python in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "rest-api",
+          "skill": "REST API",
+          "title": "REST API",
+          "description": "Learn REST API for Backend Developer.",
+          "order": 5,
+          "dependencies": [
+            "python"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply REST API in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "databases",
+          "skill": "Databases",
+          "title": "Databases",
+          "description": "Learn Databases for Backend Developer.",
+          "order": 6,
+          "dependencies": [
+            "rest-api"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Databases in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "advanced-backend",
+      "title": "Advanced Backend",
+      "milestones": [
+        "Complete advanced backend skills"
+      ],
+      "nodes": [
+        {
+          "id": "authentication",
+          "skill": "Authentication",
+          "title": "Authentication",
+          "description": "Learn Authentication for Backend Developer.",
+          "order": 7,
+          "dependencies": [
+            "databases"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Authentication in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "docker",
+          "skill": "Docker",
+          "title": "Docker",
+          "description": "Learn Docker for Backend Developer.",
+          "order": 8,
+          "dependencies": [
+            "authentication"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Docker in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "caching",
+          "skill": "Caching",
+          "title": "Caching",
+          "description": "Learn Caching for Backend Developer.",
+          "order": 9,
+          "dependencies": [
+            "docker"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Caching in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "job-ready",
+      "title": "Job Ready",
+      "milestones": [
+        "Complete job ready skills"
+      ],
+      "nodes": [
+        {
+          "id": "system-design-basics",
+          "skill": "System Design Basics",
+          "title": "System Design Basics",
+          "description": "Learn System Design Basics for Backend Developer.",
+          "order": 10,
+          "dependencies": [
+            "caching"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply System Design Basics in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "testing",
+          "skill": "Testing",
+          "title": "Testing",
+          "description": "Learn Testing for Backend Developer.",
+          "order": 11,
+          "dependencies": [
+            "system-design-basics"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Testing in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "deployment",
+          "skill": "Deployment",
+          "title": "Deployment",
+          "description": "Learn Deployment for Backend Developer.",
+          "order": 12,
+          "dependencies": [
+            "testing"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Deployment in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    }
+  ]
+}
