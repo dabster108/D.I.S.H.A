@@ -18,6 +18,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.api.auth import is_admin_key
 from app.api.deps import get_db
 from app.config import get_settings
 from app.db.models import (
@@ -54,7 +55,7 @@ def require_admin(x_admin_key: str | None = Header(default=None)) -> None:
     settings = get_settings()
     if not settings.admin_api_key:
         raise HTTPException(status_code=503, detail="ADMIN_API_KEY is not configured")
-    if x_admin_key != settings.admin_api_key:
+    if not is_admin_key(x_admin_key):
         raise HTTPException(status_code=401, detail="Invalid or missing X-Admin-Key header")
 
 

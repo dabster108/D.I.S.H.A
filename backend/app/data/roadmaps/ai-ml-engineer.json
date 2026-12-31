@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "roadmap_version": "ai-ml-engineer-v1",
+  "role": "AI / ML Engineer",
+  "role_key": "ai-ml-engineer",
+  "role_aliases": [
+    "AI / ML Engineer"
+  ],
+  "summary": "Full AI / ML Engineer path from zero to job-ready.",
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "milestones": [
+        "Complete foundations skills"
+      ],
+      "nodes": [
+        {
+          "id": "python",
+          "skill": "Python",
+          "title": "Python",
+          "description": "Learn Python for AI / ML Engineer.",
+          "order": 1,
+          "dependencies": [],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Python in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "statistics-basics",
+          "skill": "Statistics Basics",
+          "title": "Statistics Basics",
+          "description": "Learn Statistics Basics for AI / ML Engineer.",
+          "order": 2,
+          "dependencies": [
+            "python"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Statistics Basics in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "linear-algebra-basics",
+          "skill": "Linear Algebra Basics",
+          "title": "Linear Algebra Basics",
+          "description": "Learn Linear Algebra Basics for AI / ML Engineer.",
+          "order": 3,
+          "dependencies": [
+            "statistics-basics"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Linear Algebra Basics in a small project"
+          ],
+          "difficulty": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "core-ml",
+      "title": "Core ML",
+      "milestones": [
+        "Complete core ml skills"
+      ],
+      "nodes": [
+        {
+          "id": "pandas",
+          "skill": "Pandas",
+          "title": "Pandas",
+          "description": "Learn Pandas for AI / ML Engineer.",
+          "order": 4,
+          "dependencies": [
+            "linear-algebra-basics"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Pandas in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "machine-learning",
+          "skill": "Machine Learning",
+          "title": "Machine Learning",
+          "description": "Learn Machine Learning for AI / ML Engineer.",
+          "order": 5,
+          "dependencies": [
+            "pandas"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Machine Learning in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "model-evaluation",
+          "skill": "Model Evaluation",
+          "title": "Model Evaluation",
+          "description": "Learn Model Evaluation for AI / ML Engineer.",
+          "order": 6,
+          "dependencies": [
+            "machine-learning"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Model Evaluation in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "advanced-ml",
+      "title": "Advanced ML",
+      "milestones": [
+        "Complete advanced ml skills"
+      ],
+      "nodes": [
+        {
+          "id": "tensorflow",
+          "skill": "TensorFlow",
+          "title": "TensorFlow",
+          "description": "Learn TensorFlow for AI / ML Engineer.",
+          "order": 7,
+          "dependencies": [
+            "model-evaluation"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply TensorFlow in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "deep-learning",
+          "skill": "Deep Learning",
+          "title": "Deep Learning",
+          "description": "Learn Deep Learning for AI / ML Engineer.",
+          "order": 8,
+          "dependencies": [
+            "tensorflow"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Deep Learning in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "feature-engineering",
+          "skill": "Feature Engineering",
+          "title": "Feature Engineering",
+          "description": "Learn Feature Engineering for AI / ML Engineer.",
+          "order": 9,
+          "dependencies": [
+            "deep-learning"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Feature Engineering in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "job-ready",
+      "title": "Job Ready",
+      "milestones": [
+        "Complete job ready skills"
+      ],
+      "nodes": [
+        {
+          "id": "mlops-basics",
+          "skill": "MLOps Basics",
+          "title": "MLOps Basics",
+          "description": "Learn MLOps Basics for AI / ML Engineer.",
+          "order": 10,
+          "dependencies": [
+            "feature-engineering"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply MLOps Basics in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "model-deployment",
+          "skill": "Model Deployment",
+          "title": "Model Deployment",
+          "description": "Learn Model Deployment for AI / ML Engineer.",
+          "order": 11,
+          "dependencies": [
+            "mlops-basics"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Model Deployment in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "data-pipelines",
+          "skill": "Data Pipelines",
+          "title": "Data Pipelines",
+          "description": "Learn Data Pipelines for AI / ML Engineer.",
+          "order": 12,
+          "dependencies": [
+            "model-deployment"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Data Pipelines in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    }
+  ]
+}

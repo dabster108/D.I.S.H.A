@@ -14,12 +14,13 @@ import logging
 import uuid
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.api.auth import get_current_user_id, get_owned_profile
 from app.api.deps import get_db
 from app.db.models import InterviewSession, PracticeSession, Roadmap, SkillGapSnapshot, StudentProfile
 from app.services.job_matching import rank_jobs_for_student
@@ -206,10 +207,9 @@ def _compute_next_action(
 async def get_dashboard(
     profile_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
 ) -> DashboardResponse:
-    profile = await db.get(StudentProfile, profile_id)
-    if profile is None:
-        raise HTTPException(status_code=404, detail="Profile not found")
+    profile = await get_owned_profile(db, profile_id, user_id)
 
     # Latest gap snapshot + history, in one query.
     gap_rows = (

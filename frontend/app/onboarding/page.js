@@ -214,7 +214,7 @@ export default function OnboardingPage() {
         created = await createProfile(payload);
       } catch (err) {
         if (err?.status === 409) {
-          const existing = await getProfileByClerk(user.id, clerkEmail || undefined);
+          const existing = await getProfileByClerk(user.id);
           setProfile(existing);
           router.replace("/dashboard");
           return;

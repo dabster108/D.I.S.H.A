@@ -137,16 +137,16 @@ export default function Home() {
               <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-0">
                 {[
                   {
-                    stat: "70%",
-                    text: "Of graduates struggle to find jobs matching their academic background.",
+                    stat: "41",
+                    text: "Career roles covered, from backend development to nursing and accounting.",
                   },
                   {
-                    stat: "12M+",
-                    text: "Data points analyzed to build our localized career mapping engine.",
+                    stat: "7",
+                    text: "Nepali job portals supported as sources for real market demand.",
                   },
                   {
-                    stat: "500+",
-                    text: "Global certifications mapped directly to Nepali university curricula.",
+                    stat: "450+",
+                    text: "Skills in one shared catalog, used to compare your profile with real postings.",
                   },
                 ].map((item, i) => (
                   <div

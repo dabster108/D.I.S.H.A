@@ -373,7 +373,9 @@ export default function SettingsPage() {
             </div>
             <SettingsRow label="Payment Method">{settings.billing.paymentMethod}</SettingsRow>
             <SettingsRow label="Renewal">{settings.billing.renewalDate}</SettingsRow>
-            <Button className="mt-4">Upgrade Plan</Button>
+            <Button className="mt-4" disabled>
+              Paid plans coming soon
+            </Button>
           </SettingsPanel>
         )}
 

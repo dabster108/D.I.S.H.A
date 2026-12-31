@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "roadmap_version": "mobile-developer-v1",
+  "role": "Mobile App Developer",
+  "role_key": "mobile-developer",
+  "role_aliases": [
+    "Mobile App Developer"
+  ],
+  "summary": "Full Mobile App Developer path from zero to job-ready.",
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "milestones": [
+        "Complete foundations skills"
+      ],
+      "nodes": [
+        {
+          "id": "programming-fundamentals",
+          "skill": "Programming Fundamentals",
+          "title": "Programming Fundamentals",
+          "description": "Learn Programming Fundamentals for Mobile App Developer.",
+          "order": 1,
+          "dependencies": [],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Programming Fundamentals in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "git",
+          "skill": "Git",
+          "title": "Git",
+          "description": "Learn Git for Mobile App Developer.",
+          "order": 2,
+          "dependencies": [
+            "programming-fundamentals"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Git in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "ui-design-basics",
+          "skill": "UI Design Basics",
+          "title": "UI Design Basics",
+          "description": "Learn UI Design Basics for Mobile App Developer.",
+          "order": 3,
+          "dependencies": [
+            "git"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply UI Design Basics in a small project"
+          ],
+          "difficulty": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "core-mobile",
+      "title": "Core Mobile",
+      "milestones": [
+        "Complete core mobile skills"
+      ],
+      "nodes": [
+        {
+          "id": "flutter",
+          "skill": "Flutter",
+          "title": "Flutter",
+          "description": "Learn Flutter for Mobile App Developer.",
+          "order": 4,
+          "dependencies": [
+            "ui-design-basics"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Flutter in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "mobile-ui-patterns",
+          "skill": "Mobile UI Patterns",
+          "title": "Mobile UI Patterns",
+          "description": "Learn Mobile UI Patterns for Mobile App Developer.",
+          "order": 5,
+          "dependencies": [
+            "flutter"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Mobile UI Patterns in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "rest-api-integration",
+          "skill": "REST API Integration",
+          "title": "REST API Integration",
+          "description": "Learn REST API Integration for Mobile App Developer.",
+          "order": 6,
+          "dependencies": [
+            "mobile-ui-patterns"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply REST API Integration in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "advanced-mobile",
+      "title": "Advanced Mobile",
+      "milestones": [
+        "Complete advanced mobile skills"
+      ],
+      "nodes": [
+        {
+          "id": "state-management",
+          "skill": "State Management",
+          "title": "State Management",
+          "description": "Learn State Management for Mobile App Developer.",
+          "order": 7,
+          "dependencies": [
+            "rest-api-integration"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply State Management in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "local-storage",
+          "skill": "Local Storage",
+          "title": "Local Storage",
+          "description": "Learn Local Storage for Mobile App Developer.",
+          "order": 8,
+          "dependencies": [
+            "state-management"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Local Storage in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "push-notifications",
+          "skill": "Push Notifications",
+          "title": "Push Notifications",
+          "description": "Learn Push Notifications for Mobile App Developer.",
+          "order": 9,
+          "dependencies": [
+            "local-storage"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Push Notifications in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "job-ready",
+      "title": "Job Ready",
+      "milestones": [
+        "Complete job ready skills"
+      ],
+      "nodes": [
+        {
+          "id": "app-store-deployment",
+          "skill": "App Store Deployment",
+          "title": "App Store Deployment",
+          "description": "Learn App Store Deployment for Mobile App Developer.",
+          "order": 10,
+          "dependencies": [
+            "push-notifications"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply App Store Deployment in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "testing",
+          "skill": "Testing",
+          "title": "Testing",
+          "description": "Learn Testing for Mobile App Developer.",
+          "order": 11,
+          "dependencies": [
+            "app-store-deployment"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Testing in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "performance-optimization",
+          "skill": "Performance Optimization",
+          "title": "Performance Optimization",
+          "description": "Learn Performance Optimization for Mobile App Developer.",
+          "order": 12,
+          "dependencies": [
+            "testing"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Performance Optimization in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    }
+  ]
+}

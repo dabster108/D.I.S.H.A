@@ -18,6 +18,7 @@ from sqlalchemy import Select, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.api.auth import get_current_user_id, get_owned_profile
 from app.api.deps import get_db
 from app.config import get_settings
 from app.db.models import PracticeChallenge, PracticeSession, StudentProfile
@@ -127,13 +128,6 @@ class SubmitResponse(BaseModel):
 # --------------------------------------------------------------------------
 
 
-async def _get_profile_or_404(db: AsyncSession, profile_id: uuid.UUID) -> StudentProfile:
-    profile = await db.get(StudentProfile, profile_id)
-    if profile is None:
-        raise HTTPException(status_code=404, detail="Profile not found")
-    return profile
-
-
 async def _get_session_or_404(db: AsyncSession, session_id: uuid.UUID) -> PracticeSession:
     query: Select[tuple[PracticeSession]] = (
         select(PracticeSession)
@@ -182,8 +176,10 @@ def _sorted_challenges(session: PracticeSession) -> list[PracticeChallenge]:
 
 
 @router.post("/skills/suggest", response_model=SuggestResponse)
-async def suggest(payload: SuggestRequest, db: AsyncSession = Depends(get_db)) -> SuggestResponse:
-    profile = await _get_profile_or_404(db, payload.profile_id)
+async def suggest(
+    payload: SuggestRequest, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> SuggestResponse:
+    profile = await get_owned_profile(db, payload.profile_id, user_id)
     skills, track = suggest_skills(profile)
     if not skills:
         raise HTTPException(status_code=422, detail="Profile has no skills to practise — add skills first.")
@@ -191,9 +187,11 @@ async def suggest(payload: SuggestRequest, db: AsyncSession = Depends(get_db)) -
 
 
 @router.post("/start", response_model=StartResponse, status_code=201)
-async def start(payload: StartRequest, db: AsyncSession = Depends(get_db)) -> StartResponse:
+async def start(
+    payload: StartRequest, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> StartResponse:
     settings = get_settings()
-    profile = await _get_profile_or_404(db, payload.profile_id)
+    profile = await get_owned_profile(db, payload.profile_id, user_id)
 
     skills = [s.strip() for s in payload.skills if s and s.strip()]
     if not skills:
@@ -236,8 +234,14 @@ async def start(payload: StartRequest, db: AsyncSession = Depends(get_db)) -> St
 
 
 @router.post("/{session_id}/submit", response_model=SubmitResponse)
-async def submit(session_id: uuid.UUID, payload: SubmitRequest, db: AsyncSession = Depends(get_db)) -> SubmitResponse:
+async def submit(
+    session_id: uuid.UUID,
+    payload: SubmitRequest,
+    db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
+) -> SubmitResponse:
     session = await _get_session_or_404(db, session_id)
+    profile = await get_owned_profile(db, session.profile_id, user_id)
     if session.status == "completed":
         raise HTTPException(status_code=409, detail="Practice session already completed")
 
@@ -285,7 +289,6 @@ async def submit(session_id: uuid.UUID, payload: SubmitRequest, db: AsyncSession
     }
     challenge.answered_at = datetime.now(timezone.utc)
 
-    profile = await _get_profile_or_404(db, session.profile_id)
     skills = session.skills_selected or []
     next_index = challenge.challenge_index + 1
     next_challenge: PracticeChallenge | None = None
@@ -333,8 +336,10 @@ async def submit(session_id: uuid.UUID, payload: SubmitRequest, db: AsyncSession
 
 
 @router.get("/history/{profile_id}", response_model=list[SessionOut])
-async def history(profile_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> list[SessionOut]:
-    await _get_profile_or_404(db, profile_id)
+async def history(
+    profile_id: uuid.UUID, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> list[SessionOut]:
+    await get_owned_profile(db, profile_id, user_id)
     query: Select[tuple[PracticeSession]] = (
         select(PracticeSession)
         .options(selectinload(PracticeSession.challenges))
@@ -346,6 +351,9 @@ async def history(profile_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> 
 
 
 @router.get("/{session_id}", response_model=SessionOut)
-async def get_session(session_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> SessionOut:
+async def get_session(
+    session_id: uuid.UUID, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> SessionOut:
     session = await _get_session_or_404(db, session_id)
+    await get_owned_profile(db, session.profile_id, user_id)
     return SessionOut.model_validate(session)

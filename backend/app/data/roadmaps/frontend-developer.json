@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "roadmap_version": "frontend-developer-v1",
+  "role": "Frontend Developer",
+  "role_key": "frontend-developer",
+  "role_aliases": [
+    "Frontend Developer"
+  ],
+  "summary": "Full Frontend Developer path from zero to job-ready.",
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "milestones": [
+        "Complete foundations skills"
+      ],
+      "nodes": [
+        {
+          "id": "html",
+          "skill": "HTML",
+          "title": "HTML",
+          "description": "Learn HTML for Frontend Developer.",
+          "order": 1,
+          "dependencies": [],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply HTML in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "css",
+          "skill": "CSS",
+          "title": "CSS",
+          "description": "Learn CSS for Frontend Developer.",
+          "order": 2,
+          "dependencies": [
+            "html"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply CSS in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "javascript",
+          "skill": "JavaScript",
+          "title": "JavaScript",
+          "description": "Learn JavaScript for Frontend Developer.",
+          "order": 3,
+          "dependencies": [
+            "css"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply JavaScript in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "git",
+          "skill": "Git",
+          "title": "Git",
+          "description": "Learn Git for Frontend Developer.",
+          "order": 4,
+          "dependencies": [
+            "javascript"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Git in a small project"
+          ],
+          "difficulty": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "core-frontend",
+      "title": "Core Frontend",
+      "milestones": [
+        "Complete core frontend skills"
+      ],
+      "nodes": [
+        {
+          "id": "responsive-design",
+          "skill": "Responsive Design",
+          "title": "Responsive Design",
+          "description": "Learn Responsive Design for Frontend Developer.",
+          "order": 5,
+          "dependencies": [
+            "git"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Responsive Design in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "typescript",
+          "skill": "TypeScript",
+          "title": "TypeScript",
+          "description": "Learn TypeScript for Frontend Developer.",
+          "order": 6,
+          "dependencies": [
+            "responsive-design"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply TypeScript in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "react",
+          "skill": "React",
+          "title": "React",
+          "description": "Learn React for Frontend Developer.",
+          "order": 7,
+          "dependencies": [
+            "typescript"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply React in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "advanced-frontend",
+      "title": "Advanced Frontend",
+      "milestones": [
+        "Complete advanced frontend skills"
+      ],
+      "nodes": [
+        {
+          "id": "state-management",
+          "skill": "State Management",
+          "title": "State Management",
+          "description": "Learn State Management for Frontend Developer.",
+          "order": 8,
+          "dependencies": [
+            "react"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply State Management in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "next-js",
+          "skill": "Next.js",
+          "title": "Next.js",
+          "description": "Learn Next.js for Frontend Developer.",
+          "order": 9,
+          "dependencies": [
+            "state-management"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Next.js in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "testing",
+          "skill": "Testing",
+          "title": "Testing",
+          "description": "Learn Testing for Frontend Developer.",
+          "order": 10,
+          "dependencies": [
+            "next-js"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Testing in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "job-ready",
+      "title": "Job Ready",
+      "milestones": [
+        "Complete job ready skills"
+      ],
+      "nodes": [
+        {
+          "id": "rest-api-integration",
+          "skill": "REST API Integration",
+          "title": "REST API Integration",
+          "description": "Learn REST API Integration for Frontend Developer.",
+          "order": 11,
+          "dependencies": [
+            "testing"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply REST API Integration in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "performance-optimization",
+          "skill": "Performance Optimization",
+          "title": "Performance Optimization",
+          "description": "Learn Performance Optimization for Frontend Developer.",
+          "order": 12,
+          "dependencies": [
+            "rest-api-integration"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Performance Optimization in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "deployment",
+          "skill": "Deployment",
+          "title": "Deployment",
+          "description": "Learn Deployment for Frontend Developer.",
+          "order": 13,
+          "dependencies": [
+            "performance-optimization"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Deployment in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    }
+  ]
+}

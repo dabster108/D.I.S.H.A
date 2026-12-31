@@ -10,8 +10,9 @@ from sqlalchemy import Select, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.api.auth import get_current_user_id, get_owned_profile
 from app.api.deps import get_db
-from app.db.models import InterviewSession, InterviewTurn, StudentProfile
+from app.db.models import InterviewSession, InterviewTurn
 from app.services.interview import (
     MAX_QUESTION_TURNS,
     build_welcome_message,
@@ -83,13 +84,6 @@ class InterviewAnswerResponse(BaseModel):
     interview_completed: bool
 
 
-async def _get_profile_or_404(db: AsyncSession, profile_id: uuid.UUID) -> StudentProfile:
-    profile = await db.get(StudentProfile, profile_id)
-    if profile is None:
-        raise HTTPException(status_code=404, detail="Profile not found")
-    return profile
-
-
 async def _get_session_with_turns_or_404(db: AsyncSession, session_id: uuid.UUID) -> InterviewSession:
     query: Select[tuple[InterviewSession]] = (
         select(InterviewSession)
@@ -110,8 +104,9 @@ def _sort_turns(session: InterviewSession) -> list[InterviewTurn]:
 async def start_interview(
     payload: InterviewStartRequest,
     db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
 ) -> InterviewStartResponse:
-    profile = await _get_profile_or_404(db, payload.profile_id)
+    profile = await get_owned_profile(db, payload.profile_id, user_id)
     track = detect_track(profile)
     difficulty = choose_initial_difficulty(profile)
     welcome_message = build_welcome_message(profile, track, difficulty)
@@ -149,8 +144,10 @@ async def start_interview(
 async def answer_interview(
     payload: InterviewAnswerRequest,
     db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
 ) -> InterviewAnswerResponse:
     session = await _get_session_with_turns_or_404(db, payload.session_id)
+    profile = await get_owned_profile(db, session.profile_id, user_id)
     if session.status == "completed":
         raise HTTPException(status_code=409, detail="Interview session already completed")
 
@@ -162,7 +159,6 @@ async def answer_interview(
     if not payload.answer.strip():
         raise HTTPException(status_code=422, detail="Answer cannot be empty")
 
-    profile = await _get_profile_or_404(db, session.profile_id)
     previous_turns = [turn for turn in turns if turn.turn_index < current_turn.turn_index]
     answer_text = payload.answer.strip()
 
@@ -226,8 +222,10 @@ async def answer_interview(
 
 
 @router.get("/{profile_id}/history", response_model=list[InterviewSessionOut])
-async def interview_history(profile_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> list[InterviewSessionOut]:
-    await _get_profile_or_404(db, profile_id)
+async def interview_history(
+    profile_id: uuid.UUID, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> list[InterviewSessionOut]:
+    await get_owned_profile(db, profile_id, user_id)
     query: Select[tuple[InterviewSession]] = (
         select(InterviewSession)
         .options(selectinload(InterviewSession.turns))

@@ -19,8 +19,9 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.auth import get_current_user_id, get_owned_profile
 from app.api.deps import get_db
-from app.db.models import LearningCurriculum, Roadmap, StudentProfile
+from app.db.models import LearningCurriculum, Roadmap
 from app.orchestrator.tools.learning import get_roadmap_skeleton_tool
 from app.services.learning_agent import generate_curriculum, is_fallback_curriculum_summary
 from app.services.skill_gap import get_or_create_current_snapshot
@@ -52,16 +53,11 @@ class ProgressRequest(BaseModel):
     source: Literal["manual", "scroll_complete", "resource_dwell"] = "manual"
 
 
-async def _get_profile_or_404(db: AsyncSession, profile_id: uuid.UUID) -> StudentProfile:
-    profile = await db.get(StudentProfile, profile_id)
-    if profile is None:
-        raise HTTPException(status_code=404, detail="Profile not found")
-    return profile
-
-
 @router.post("/generate", response_model=CurriculumOut, status_code=201)
-async def generate(payload: GenerateRequest, db: AsyncSession = Depends(get_db)) -> LearningCurriculum:
-    profile = await _get_profile_or_404(db, payload.profile_id)
+async def generate(
+    payload: GenerateRequest, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> LearningCurriculum:
+    profile = await get_owned_profile(db, payload.profile_id, user_id)
 
     if not payload.force:
         existing = (
@@ -106,7 +102,10 @@ async def generate(payload: GenerateRequest, db: AsyncSession = Depends(get_db))
 
 
 @router.get("/{profile_id}", response_model=CurriculumOut)
-async def latest(profile_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> LearningCurriculum:
+async def latest(
+    profile_id: uuid.UUID, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> LearningCurriculum:
+    await get_owned_profile(db, profile_id, user_id)
     curriculum = (
         await db.execute(
             select(LearningCurriculum)
@@ -135,8 +134,12 @@ def _find_module(sections: list, section_id: str, module_id: str) -> dict | None
 
 @router.patch("/{profile_id}/progress", response_model=CurriculumOut)
 async def update_progress(
-    profile_id: uuid.UUID, payload: ProgressRequest, db: AsyncSession = Depends(get_db)
+    profile_id: uuid.UUID,
+    payload: ProgressRequest,
+    db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
 ) -> LearningCurriculum:
+    await get_owned_profile(db, profile_id, user_id)
     curriculum = (
         await db.execute(
             select(LearningCurriculum)

@@ -1,13 +1,14 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
 from google.api_core.exceptions import GoogleAPIError
 from pydantic import BaseModel
 
+from app.api.auth import get_current_user_id
 from app.services.voice import synthesize_speech, transcribe_audio
 
-router = APIRouter(prefix="/api/voice", tags=["voice"])
+router = APIRouter(prefix="/api/voice", tags=["voice"], dependencies=[Depends(get_current_user_id)])
 
 
 class TtsResponseMeta(BaseModel):

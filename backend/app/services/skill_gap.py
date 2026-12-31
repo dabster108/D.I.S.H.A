@@ -349,6 +349,12 @@ async def load_gap_context(
         )
         practice = result.scalar_one_or_none()
 
+    # Caller-supplied session ids must belong to this profile.
+    if interview is not None and interview.profile_id != profile_id:
+        interview = None
+    if practice is not None and practice.profile_id != profile_id:
+        practice = None
+
     return GapContext(profile=profile, interview=interview, practice=practice, n_jobs=n_jobs)
 
 

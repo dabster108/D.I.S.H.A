@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "roadmap_version": "qa-engineer-v1",
+  "role": "QA / Test Engineer",
+  "role_key": "qa-engineer",
+  "role_aliases": [
+    "QA / Test Engineer"
+  ],
+  "summary": "Full QA / Test Engineer path from zero to job-ready.",
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "milestones": [
+        "Complete foundations skills"
+      ],
+      "nodes": [
+        {
+          "id": "software-testing-basics",
+          "skill": "Software Testing Basics",
+          "title": "Software Testing Basics",
+          "description": "Learn Software Testing Basics for QA / Test Engineer.",
+          "order": 1,
+          "dependencies": [],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Software Testing Basics in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "git",
+          "skill": "Git",
+          "title": "Git",
+          "description": "Learn Git for QA / Test Engineer.",
+          "order": 2,
+          "dependencies": [
+            "software-testing-basics"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Git in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "sql",
+          "skill": "SQL",
+          "title": "SQL",
+          "description": "Learn SQL for QA / Test Engineer.",
+          "order": 3,
+          "dependencies": [
+            "git"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply SQL in a small project"
+          ],
+          "difficulty": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "core-qa",
+      "title": "Core QA",
+      "milestones": [
+        "Complete core qa skills"
+      ],
+      "nodes": [
+        {
+          "id": "test-case-design",
+          "skill": "Test Case Design",
+          "title": "Test Case Design",
+          "description": "Learn Test Case Design for QA / Test Engineer.",
+          "order": 4,
+          "dependencies": [
+            "sql"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Test Case Design in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "manual-testing",
+          "skill": "Manual Testing",
+          "title": "Manual Testing",
+          "description": "Learn Manual Testing for QA / Test Engineer.",
+          "order": 5,
+          "dependencies": [
+            "test-case-design"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Manual Testing in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "bug-tracking",
+          "skill": "Bug Tracking",
+          "title": "Bug Tracking",
+          "description": "Learn Bug Tracking for QA / Test Engineer.",
+          "order": 6,
+          "dependencies": [
+            "manual-testing"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Bug Tracking in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "advanced-qa",
+      "title": "Advanced QA",
+      "milestones": [
+        "Complete advanced qa skills"
+      ],
+      "nodes": [
+        {
+          "id": "automation-testing",
+          "skill": "Automation Testing",
+          "title": "Automation Testing",
+          "description": "Learn Automation Testing for QA / Test Engineer.",
+          "order": 7,
+          "dependencies": [
+            "bug-tracking"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Automation Testing in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "api-testing",
+          "skill": "API Testing",
+          "title": "API Testing",
+          "description": "Learn API Testing for QA / Test Engineer.",
+          "order": 8,
+          "dependencies": [
+            "automation-testing"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply API Testing in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "ci-cd-for-tests",
+          "skill": "CI/CD for Tests",
+          "title": "CI/CD for Tests",
+          "description": "Learn CI/CD for Tests for QA / Test Engineer.",
+          "order": 9,
+          "dependencies": [
+            "api-testing"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply CI/CD for Tests in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "job-ready",
+      "title": "Job Ready",
+      "milestones": [
+        "Complete job ready skills"
+      ],
+      "nodes": [
+        {
+          "id": "performance-testing",
+          "skill": "Performance Testing",
+          "title": "Performance Testing",
+          "description": "Learn Performance Testing for QA / Test Engineer.",
+          "order": 10,
+          "dependencies": [
+            "ci-cd-for-tests"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Performance Testing in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "test-strategy",
+          "skill": "Test Strategy",
+          "title": "Test Strategy",
+          "description": "Learn Test Strategy for QA / Test Engineer.",
+          "order": 11,
+          "dependencies": [
+            "performance-testing"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Test Strategy in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "reporting",
+          "skill": "Reporting",
+          "title": "Reporting",
+          "description": "Learn Reporting for QA / Test Engineer.",
+          "order": 12,
+          "dependencies": [
+            "test-strategy"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Reporting in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    }
+  ]
+}

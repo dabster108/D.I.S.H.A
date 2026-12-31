@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "roadmap_version": "ui-ux-designer-v1",
+  "role": "UI/UX Designer",
+  "role_key": "ui-ux-designer",
+  "role_aliases": [
+    "UI/UX Designer"
+  ],
+  "summary": "Full UI/UX Designer path from zero to job-ready.",
+  "phases": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "milestones": [
+        "Complete foundations skills"
+      ],
+      "nodes": [
+        {
+          "id": "design-principles",
+          "skill": "Design Principles",
+          "title": "Design Principles",
+          "description": "Learn Design Principles for UI/UX Designer.",
+          "order": 1,
+          "dependencies": [],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Design Principles in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "typography",
+          "skill": "Typography",
+          "title": "Typography",
+          "description": "Learn Typography for UI/UX Designer.",
+          "order": 2,
+          "dependencies": [
+            "design-principles"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Typography in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "color-theory",
+          "skill": "Color Theory",
+          "title": "Color Theory",
+          "description": "Learn Color Theory for UI/UX Designer.",
+          "order": 3,
+          "dependencies": [
+            "typography"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Color Theory in a small project"
+          ],
+          "difficulty": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "core-design",
+      "title": "Core Design",
+      "milestones": [
+        "Complete core design skills"
+      ],
+      "nodes": [
+        {
+          "id": "figma",
+          "skill": "Figma",
+          "title": "Figma",
+          "description": "Learn Figma for UI/UX Designer.",
+          "order": 4,
+          "dependencies": [
+            "color-theory"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Figma in a small project"
+          ],
+          "difficulty": "beginner"
+        },
+        {
+          "id": "wireframing",
+          "skill": "Wireframing",
+          "title": "Wireframing",
+          "description": "Learn Wireframing for UI/UX Designer.",
+          "order": 5,
+          "dependencies": [
+            "figma"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Wireframing in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "prototyping",
+          "skill": "Prototyping",
+          "title": "Prototyping",
+          "description": "Learn Prototyping for UI/UX Designer.",
+          "order": 6,
+          "dependencies": [
+            "wireframing"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Prototyping in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "advanced-design",
+      "title": "Advanced Design",
+      "milestones": [
+        "Complete advanced design skills"
+      ],
+      "nodes": [
+        {
+          "id": "design-systems",
+          "skill": "Design Systems",
+          "title": "Design Systems",
+          "description": "Learn Design Systems for UI/UX Designer.",
+          "order": 7,
+          "dependencies": [
+            "prototyping"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Design Systems in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "user-research",
+          "skill": "User Research",
+          "title": "User Research",
+          "description": "Learn User Research for UI/UX Designer.",
+          "order": 8,
+          "dependencies": [
+            "design-systems"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply User Research in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "interaction-design",
+          "skill": "Interaction Design",
+          "title": "Interaction Design",
+          "description": "Learn Interaction Design for UI/UX Designer.",
+          "order": 9,
+          "dependencies": [
+            "user-research"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Interaction Design in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "job-ready",
+      "title": "Job Ready",
+      "milestones": [
+        "Complete job ready skills"
+      ],
+      "nodes": [
+        {
+          "id": "portfolio-building",
+          "skill": "Portfolio Building",
+          "title": "Portfolio Building",
+          "description": "Learn Portfolio Building for UI/UX Designer.",
+          "order": 10,
+          "dependencies": [
+            "interaction-design"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Portfolio Building in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "handoff-to-developers",
+          "skill": "Handoff to Developers",
+          "title": "Handoff to Developers",
+          "description": "Learn Handoff to Developers for UI/UX Designer.",
+          "order": 11,
+          "dependencies": [
+            "portfolio-building"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Handoff to Developers in a small project"
+          ],
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "usability-testing",
+          "skill": "Usability Testing",
+          "title": "Usability Testing",
+          "description": "Learn Usability Testing for UI/UX Designer.",
+          "order": 12,
+          "dependencies": [
+            "handoff-to-developers"
+          ],
+          "estimated_hours": 6.0,
+          "suggested_projects": [
+            "Apply Usability Testing in a small project"
+          ],
+          "difficulty": "intermediate"
+        }
+      ]
+    }
+  ]
+}

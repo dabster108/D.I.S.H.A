@@ -6,8 +6,8 @@ __pycache__/
 *.pyc
 .venv/
 
-# Scraper + RAG artifacts
-data/
+# Scraper + RAG artifacts (root-anchored: app/data/ holds committed catalogs)
+/data/
 .crawl4ai/
 
 # OS

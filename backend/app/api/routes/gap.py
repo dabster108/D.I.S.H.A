@@ -18,9 +18,10 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.auth import get_current_user_id, get_owned_profile
 from app.api.deps import get_db
 from app.config import get_settings
-from app.db.models import Roadmap, SkillGapSnapshot, StudentProfile
+from app.db.models import Roadmap, SkillGapSnapshot
 from app.services.roadmap_personalization import build_user_roadmap_dict
 from app.services.skill_gap import compute_combined_skill_gap, compute_market_gap, generate_gap_narrative, load_gap_context
 
@@ -81,7 +82,10 @@ class MarketGapResponse(BaseModel):
 
 
 @router.post("/gap", response_model=SnapshotOut, status_code=201)
-async def combined_gap(payload: CombinedGapRequest, db: AsyncSession = Depends(get_db)) -> SkillGapSnapshot:
+async def combined_gap(
+    payload: CombinedGapRequest, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> SkillGapSnapshot:
+    profile = await get_owned_profile(db, payload.profile_id, user_id)
     settings = get_settings()
     n_jobs = payload.n_jobs or settings.gap_n_jobs
 
@@ -91,6 +95,7 @@ async def combined_gap(payload: CombinedGapRequest, db: AsyncSession = Depends(g
         interview_session_id=payload.interview_session_id,
         practice_session_id=payload.practice_session_id,
         n_jobs=n_jobs,
+        profile=profile,
     )
     if ctx is None:
         raise HTTPException(status_code=404, detail="Profile not found")
@@ -151,11 +156,11 @@ async def combined_gap(payload: CombinedGapRequest, db: AsyncSession = Depends(g
 
 
 @router.post("/gap/market", response_model=MarketGapResponse)
-async def market_gap(payload: MarketGapRequest, db: AsyncSession = Depends(get_db)) -> dict:
+async def market_gap(
+    payload: MarketGapRequest, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> dict:
     if payload.profile_id is not None:
-        profile = await db.get(StudentProfile, payload.profile_id)
-        if profile is None:
-            raise HTTPException(status_code=404, detail="Profile not found")
+        profile = await get_owned_profile(db, payload.profile_id, user_id)
         skills, target_role = profile.skills or [], profile.target_role
     elif payload.skills is not None and payload.target_role:
         skills, target_role = payload.skills, payload.target_role
@@ -166,7 +171,10 @@ async def market_gap(payload: MarketGapRequest, db: AsyncSession = Depends(get_d
 
 
 @router.get("/gap/{profile_id}", response_model=SnapshotOut)
-async def latest_gap(profile_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> SkillGapSnapshot:
+async def latest_gap(
+    profile_id: uuid.UUID, db: AsyncSession = Depends(get_db), user_id: str = Depends(get_current_user_id)
+) -> SkillGapSnapshot:
+    await get_owned_profile(db, profile_id, user_id)
     result = await db.execute(
         select(SkillGapSnapshot)
         .where(SkillGapSnapshot.profile_id == profile_id)
@@ -180,7 +188,13 @@ async def latest_gap(profile_id: uuid.UUID, db: AsyncSession = Depends(get_db)) 
 
 
 @router.get("/gap/{profile_id}/history", response_model=list[SnapshotOut])
-async def gap_history(profile_id: uuid.UUID, limit: int = 10, db: AsyncSession = Depends(get_db)) -> list[SkillGapSnapshot]:
+async def gap_history(
+    profile_id: uuid.UUID,
+    limit: int = 10,
+    db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
+) -> list[SkillGapSnapshot]:
+    await get_owned_profile(db, profile_id, user_id)
     result = await db.execute(
         select(SkillGapSnapshot)
         .where(SkillGapSnapshot.profile_id == profile_id)

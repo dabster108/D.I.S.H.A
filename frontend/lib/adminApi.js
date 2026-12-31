@@ -36,6 +36,9 @@ export async function adminFetch(path, options = {}) {
   return response.json();
 }
 
+/** Same data as the student leaderboard, authorised by the admin key. */
+export const getAdminLeaderboard = (limit) => adminFetch(`/api/leaderboard?limit=${limit}`);
+
 export const getAdminStats = () => adminFetch("/api/admin/stats");
 
 export const getAdminUsers = (opts = {}) => {

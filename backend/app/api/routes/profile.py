@@ -4,11 +4,12 @@ import uuid
 from datetime import datetime
 from typing import Literal
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.auth import fetch_verified_email, get_current_user_id, get_owned_profile
 from app.api.deps import get_db
 from app.db.models import LearningCurriculum, Roadmap, StudentProfile, User
 from app.services.cv_parser import EducationEntry, ExperienceEntry, extract_text, parse_cv
@@ -126,125 +127,77 @@ async def _get_or_create_user(
     return user
 
 
-async def _latest_profile_for_user(db: AsyncSession, user_id: uuid.UUID) -> StudentProfile | None:
+async def _profile_for_clerk_user(db: AsyncSession, clerk_user_id: str) -> StudentProfile | None:
+    """The caller's profile, claiming an unowned legacy one by verified email if needed."""
     result = await db.execute(
         select(StudentProfile)
-        .where(StudentProfile.user_id == user_id)
+        .join(User, StudentProfile.user_id == User.id)
+        .where(User.clerk_user_id == clerk_user_id)
         .order_by(StudentProfile.created_at.desc())
         .limit(1)
     )
-    return result.scalar_one_or_none()
+    profile = result.scalar_one_or_none()
+    if profile is not None:
+        return profile
 
-
-async def _profile_for_clerk_user(
-    db: AsyncSession,
-    clerk_user_id: str,
-    *,
-    email: str | None = None,
-) -> StudentProfile | None:
-    """Resolve the student's profile for a Clerk account, linking legacy rows by email when needed."""
-    email_norm = email.strip().lower() if email and email.strip() else None
-
-    result = await db.execute(select(User).where(User.clerk_user_id == clerk_user_id))
-    user = result.scalar_one_or_none()
-    if user is not None:
-        profile = await _latest_profile_for_user(db, user.id)
-        if profile is not None:
-            return profile
-
-    # Profile exists for this email but Clerk/user link was never saved (common after first onboarding).
-    if email_norm:
-        result = await db.execute(
-            select(StudentProfile)
-            .where(func.lower(StudentProfile.email) == email_norm)
-            .order_by(StudentProfile.created_at.desc())
-            .limit(1)
+    # Only an email Clerk has verified may claim a profile, and only one that
+    # no other Clerk account owns — a typed-in email proves nothing.
+    email = await fetch_verified_email(clerk_user_id)
+    if not email:
+        return None
+    email_norm = email.strip().lower()
+    result = await db.execute(
+        select(StudentProfile)
+        .outerjoin(User, StudentProfile.user_id == User.id)
+        .where(
+            or_(func.lower(StudentProfile.email) == email_norm, func.lower(User.email) == email_norm),
+            User.clerk_user_id.is_(None),
         )
-        profile = result.scalar_one_or_none()
-        if profile is not None:
-            try:
-                linked_user = await _get_or_create_user(
-                    db,
-                    clerk_user_id=clerk_user_id,
-                    email=email,
-                    full_name=profile.full_name,
-                )
-            except HTTPException:
-                return None
-            if profile.user_id != linked_user.id:
-                profile.user_id = linked_user.id
-            await db.commit()
-            await db.refresh(profile)
-            return profile
+        .order_by(StudentProfile.created_at.desc())
+        .limit(1)
+    )
+    profile = result.scalar_one_or_none()
+    if profile is None:
+        return None
 
-        # User row exists for email (no profile on that user yet) — attach Clerk id.
-        result = await db.execute(select(User).where(func.lower(User.email) == email_norm))
-        user_by_email = result.scalar_one_or_none()
-        if user_by_email is not None:
-            if user_by_email.clerk_user_id and user_by_email.clerk_user_id != clerk_user_id:
-                return None
-            user_by_email.clerk_user_id = clerk_user_id
-            await db.flush()
-            profile = await _latest_profile_for_user(db, user_by_email.id)
-            if profile is not None:
-                await db.commit()
-                await db.refresh(profile)
-                return profile
-
-    # Legacy orphan profile (no user_id) matched by exact email from query param.
-    if email and email.strip():
-        result = await db.execute(
-            select(StudentProfile)
-            .where(
-                func.lower(StudentProfile.email) == email.strip().lower(),
-                StudentProfile.user_id.is_(None),
-            )
-            .order_by(StudentProfile.created_at.desc())
-            .limit(1)
+    try:
+        user = await _get_or_create_user(
+            db, clerk_user_id=clerk_user_id, email=email, full_name=profile.full_name
         )
-        orphan = result.scalar_one_or_none()
-        if orphan is not None:
-            try:
-                linked_user = await _get_or_create_user(
-                    db,
-                    clerk_user_id=clerk_user_id,
-                    email=email,
-                    full_name=orphan.full_name,
-                )
-            except HTTPException:
-                return None
-            orphan.user_id = linked_user.id
-            await db.commit()
-            await db.refresh(orphan)
-            return orphan
-
-    return None
+    except HTTPException:
+        return None
+    profile.user_id = user.id
+    await db.commit()
+    await db.refresh(profile)
+    return profile
 
 
 @router.post("", response_model=ProfileOut, status_code=201)
-async def create_profile(payload: ProfileCreate, db: AsyncSession = Depends(get_db)) -> StudentProfile:
+async def create_profile(
+    payload: ProfileCreate,
+    db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
+) -> StudentProfile:
+    if payload.clerk_user_id and payload.clerk_user_id != user_id:
+        raise HTTPException(status_code=403, detail="Cannot create a profile for another account")
+
+    if await _profile_for_clerk_user(db, user_id) is not None:
+        raise HTTPException(
+            status_code=409,
+            detail="A profile already exists for this account. Use GET /api/profile/by-clerk/{clerk_user_id}.",
+        )
+
     data = payload.model_dump(exclude={"clerk_user_id"})
     data["education"] = [entry.model_dump() for entry in payload.education]
     data["experience"] = [entry.model_dump() for entry in payload.experience]
+    user = await _get_or_create_user(
+        db,
+        clerk_user_id=user_id,
+        email=await fetch_verified_email(user_id),
+        full_name=payload.full_name,
+    )
 
-    if payload.clerk_user_id:
-        existing = await _profile_for_clerk_user(
-            db, payload.clerk_user_id, email=payload.email
-        )
-        if existing is not None:
-            raise HTTPException(
-                status_code=409,
-                detail="A profile already exists for this account. Use GET /api/profile/by-clerk/{clerk_user_id}.",
-            )
-        user = await _get_or_create_user(
-            db,
-            clerk_user_id=payload.clerk_user_id,
-            email=payload.email,
-            full_name=payload.full_name,
-        )
-        data["user_id"] = user.id
-
-    profile = StudentProfile(**data)
+    profile = StudentProfile(**data, user_id=user.id)
     db.add(profile)
     await db.commit()
     await db.refresh(profile)
@@ -254,21 +207,24 @@ async def create_profile(payload: ProfileCreate, db: AsyncSession = Depends(get_
 @router.get("/by-clerk/{clerk_user_id}", response_model=ProfileOut)
 async def get_profile_by_clerk(
     clerk_user_id: str,
-    email: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
 ) -> StudentProfile:
-    profile = await _profile_for_clerk_user(db, clerk_user_id, email=email)
+    if clerk_user_id != user_id:
+        raise HTTPException(status_code=403, detail="Cannot view another account's profile")
+    profile = await _profile_for_clerk_user(db, user_id)
     if profile is None:
         raise HTTPException(status_code=404, detail="No profile linked to this account yet")
     return profile
 
 
 @router.get("/{student_id}", response_model=ProfileOut)
-async def get_profile(student_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> StudentProfile:
-    profile = await db.get(StudentProfile, student_id)
-    if profile is None:
-        raise HTTPException(status_code=404, detail="Profile not found")
-    return profile
+async def get_profile(
+    student_id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
+) -> StudentProfile:
+    return await get_owned_profile(db, student_id, user_id)
 
 
 async def _invalidate_plans_for_new_goal(db: AsyncSession, profile_id: uuid.UUID) -> None:
@@ -300,10 +256,9 @@ async def update_profile(
     student_id: uuid.UUID,
     payload: ProfilePatch,
     db: AsyncSession = Depends(get_db),
+    user_id: str = Depends(get_current_user_id),
 ) -> StudentProfile:
-    profile = await db.get(StudentProfile, student_id)
-    if profile is None:
-        raise HTTPException(status_code=404, detail="Profile not found")
+    profile = await get_owned_profile(db, student_id, user_id)
 
     data = payload.model_dump(exclude_unset=True)
 
@@ -333,7 +288,11 @@ async def update_profile(
     return profile
 
 
-@router.post("/upload-resume", response_model=ResumeParseResult)
+@router.post(
+    "/upload-resume",
+    response_model=ResumeParseResult,
+    dependencies=[Depends(get_current_user_id)],
+)
 async def upload_resume(file: UploadFile = File(...)) -> ResumeParseResult:
     """Extract profile fields from a PDF/DOCX resume.
 

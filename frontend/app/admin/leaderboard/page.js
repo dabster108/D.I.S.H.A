@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import LoadingState from "@/components/ui/LoadingState";
 import ErrorBanner from "@/components/ui/ErrorBanner";
-import { getLeaderboard } from "@/lib/api";
+import { getAdminLeaderboard } from "@/lib/adminApi";
 import { CACHE_TTL, loadWithCache, readCache } from "@/lib/resource-cache";
 
 const CACHE_KEY = "admin:leaderboard";
@@ -18,7 +18,7 @@ export default function AdminLeaderboardPage() {
   const load = () => {
     if (!entries.length) setLoading(true);
     setError(null);
-    loadWithCache(CACHE_KEY, () => getLeaderboard(null, 200).then((res) => res.entries || []), CACHE_TTL.admin)
+    loadWithCache(CACHE_KEY, () => getAdminLeaderboard(100).then((res) => res.entries || []), CACHE_TTL.admin)
       .then(setEntries)
       .catch(setError)
       .finally(() => setLoading(false));
